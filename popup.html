@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AI Prompt Injector</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 10px;
+      width: 400px;
+    }
+    .field-label {
+      font-size: 12px;
+      margin-top: 6px;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 2px;
+      font-size: 12px;
+    }
+    textarea {
+      height: 80px;
+      resize: vertical;
+    }
+    #saveButton {
+      margin-top: 8px;
+      width: 100%;
+      padding: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #4CAF50;
+      color: white;
+      border: none;
+    }
+    #cancelEdit {
+      margin-top: 4px;
+      width: 100%;
+      padding: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #999;
+      color: white;
+      border: none;
+      display: none;
+    }
+    #promptList {
+      margin-top: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+      border-top: 1px solid #ccc;
+      padding-top: 6px;
+    }
+    .prompt-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      border: 1px solid #ddd;
+      padding: 8px;
+      border-radius: 4px;
+      background: #f9f9f9;
+    }
+    .prompt-main {
+      flex: 1;
+      margin-right: 8px;
+    }
+    .prompt-title {
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: #333;
+    }
+    .prompt-text {
+      font-size: 11px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #666;
+      max-height: 60px;
+      overflow-y: auto;
+    }
+    .prompt-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .edit, .delete {
+      font-size: 11px;
+      padding: 4px 8px;
+      cursor: pointer;
+      border: none;
+      border-radius: 3px;
+      min-width: 50px;
+    }
+    .edit {
+      background: #2196F3;
+      color: white;
+    }
+    .delete {
+      background: #f44336;
+      color: white;
+    }
+    .edit:hover {
+      background: #1976D2;
+    }
+    .delete:hover {
+      background: #d32f2f;
+    }
+    .category-header {
+      font-weight: bold;
+      font-size: 14px;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      padding: 4px 0;
+      border-bottom: 2px solid #4CAF50;
+      color: #4CAF50;
+    }
+  </style>
+</head>
+<body>
+  <div class="field-label">Title</div>
+  <input id="promptTitle" type="text" placeholder="Prompt title" />
+
+  <div class="field-label">Text</div>
+  <textarea id="promptText" placeholder="Prompt text"></textarea>
+
+  <button id="saveButton">Save Prompt</button>
+  <button id="cancelEdit">Cancel Edit</button>
+
+  <div id="promptList"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
